@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamThings - An Aspirants Repository | UPSC & BPSC Notes</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --accent-teal: #0d9488;
+            --accent-red: #dc2626;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --card-bg: #ffffff;
+            --border: #0284c7;
+            --subtle-border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ================= NAVBAR (Screenshot 2 Style) ================= */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--subtle-border);
+            padding: 0.85rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .brand-logo {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+            cursor: pointer;
+        }
+
+        .brand-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-title .part1 {
+            color: var(--accent-teal);
+        }
+
+        .brand-title .part2 {
+            color: var(--accent-red);
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-toggle-btn {
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .menu-toggle-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .hamburger-icon {
+            font-size: 1.35rem;
+            line-height: 1;
+        }
+
+        /* Admin Controls (Hidden for public) */
+        .admin-only {
+            display: none !important;
+        }
+
+        body.is-admin .admin-only {
+            display: inline-flex !important;
+        }
+
+        body.is-admin .path-badge.admin-only {
+            display: block !important;
+        }
+
+        .admin-bar {
+            background: #1e293b;
+            color: white;
+            padding: 0.5rem 5%;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+
+        .admin-btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.82rem;
+        }
+
+        .btn-add { background: #2563eb; : white; }
+        .btn-copy { background: #059669; color: white; }
+        .btn-reset { background: #475569; color: white; }
+
+        /* ================= SLIDE-OUT MENU DRAWER (Screenshot 1 Style) ================= */
+        .drawer-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            z-index: 998;
+        }
+
+        .drawer-overlay.open {
+            display: block;
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 290px;
+            max-width: 82vw;
+            height: 100vh;
+            background: #ffffff;
+            z-index: 999;
+            transition: left 0.3s ease;
+            overflow-y: auto;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+            padding: 1.25rem 0 2rem;
+        }
+
+        .side-drawer.open {
+            left: 0;
+        }
+
+        .drawer-close-btn {
+            position: fixed;
+            top: 14px;
+            left: 302px;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.6rem;
+            cursor: pointer;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .drawer-close-btn span {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .side-drawer.open + .drawer-close-btn {
+            display: flex;
+        }
+
+        @media (max-width: 380px) {
+            .drawer-close-btn {
+                left: auto;
+                right: 12px;
+            }
+        }
+
+        .drawer-list {
+            list-style: none;
+        }
+
+        .drawer-item {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .drawer-link {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 0.95rem 1.5rem;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .drawer-link:hover {
+            background: #f0f9ff;
+            color: var(--primary);
+        }
+
+        .drawer-chevron {
+            font-size: 0.8rem;
+            color: #64748b;
+            transition: transform 0.2s;
+        }
+
+        .drawer-item.expanded .drawer-chevron {
+            transform: rotate(180deg);
+        }
+
+        .drawer-submenu {
+            display: none;
+            background: #f8fafc;
+            padding: 0.35rem 0;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .drawer-item.expanded .drawer-submenu {
+            display: block;
+        }
+
+        .drawer-sublink {
+            display: block;
+            padding: 0.65rem 1.5rem 0.65rem 2.25rem;
+            font-size: 0.9rem;
+            color: #334155;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .drawer-sublink:hover {
+            color: var(--primary);
+            background: #e0f2fe;
+        }
+
+        /* ================= MAIN CONTAINER & EXAM PORTAL LINKS ================= */
+        .container {
+            max-width: 900px;
+            margin: 1.25rem auto 2.5rem;
+            padding: 0 4%;
+        }
+
+        /* Quick Exam Syllabus & Official Portal Strip */
+        .exam-portals-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+            margin-bottom: 1.25rem;
+        }
+
+        .portal-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 1.1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: 1.5px solid;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .portal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .portal-upsc {
+            background: #eff6ff;
+            border-color: #2563eb;
+            color: #1e3a8a;
+        }
+
+        .portal-bpsc {
+            background: #ecfdf5;
+            border-color: #059669;
+            color: #064e3b;
+        }
+
+        /* Search Box (Togglable from Menu or Always Accessible) */
+        .search-wrapper {
+            margin-bottom: 1.25rem;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            background: white;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+        }
+
+        /* Active Filter Indicator */
+        .filter-status {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .filter-status button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 3px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        /* ================= CARDS (Exact Screenshot 2 Design) ================= */
+        .notes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .repo-card {
+            background: #ffffff;
+            border: 1.8px solid #0284c7;
+            border-radius: 12px;
+            padding: 1.35rem 1.25rem;
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .repo-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(2, 132, 199, 0.1);
+        }
+
+        .repo-card-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #1e293b;
+            line-height: 1.3;
+            margin-bottom: 0.65rem;
+        }
+
+        .repo-author {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Blue Date Highlight Bar from Screenshot 2 */
+        .repo-date-strip {
+            background-color: #0077b6;
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 700;
+            padding: 0.22rem 0.6rem;
+            border-radius: 2px;
+            margin-bottom: 0.85rem;
+            display: block;
+        }
+
+        .repo-desc {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 1rem;
+        }
+
+        .path-badge {
+            font-size: 0.78rem;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.85rem;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        /* Rounded Pill "Click Here ->" Button from Screenshot 2 */
+        .click-here-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            padding: 0.68rem 1rem;
+            border: 1.5px solid #0284c7;
+            border-radius: 50px;
+            background: #ffffff;
+            color: #0284c7;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .click-here-btn:hover {
+            background: #0284c7;
+            color: #ffffff;
+        }
+
+        .admin-card-actions {
+            margin-top: 0.75rem;
+            text-align: right;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            border: 1px solid #ef4444;
+            color: #dc2626;
+            padding: 4px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ================= DEDICATED UPSC & BPSC INFO PAGES ================= */
+        .exam-page {
+            display: none;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+        }
+
+        .exam-page.active {
+            display: block;
+        }
+
+        .back-home-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-home-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .exam-banner {
+            padding: 1.25rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .exam-banner.upsc-bg {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+        }
+
+        .exam-banner.bpsc-bg {
+            background: linear-gradient(135deg, #064e3b, #059669);
+        }
+
+        .exam-banner h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .official-site-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #0f172a;
+            padding: 0.55rem 1.1rem;
+            border-radius: 6px;
+            font-weight: 800;
+            text-decoration: none;
+            margin-top: 0.85rem;
+            font-size: 0.92rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .official-site-box:hover {
+            background: #f8fafc;
+        }
+
+        .info-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-section h3 {
+            font-size: 1.15rem;
+            color: #0f172a;
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+            margin-bottom: 0.75rem;
+        }
+
+        .info-section p, .info-section li {
+            font-size: 0.94rem;
+            color: #334155;
+            margin-bottom: 0.45rem;
+        }
+
+        .info-section ul {
+            padding-left: 1.25rem;
+        }
+
+        .pattern-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.75rem 0 1rem;
+            font-size: 0.88rem;
+        }
+
+        .pattern-table th, .pattern-table td {
+            border: 1px solid #cbd5e1;
+            padding: 0.65rem;
+            text-align: left;
+        }
+
+        .pattern-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* ================= HOME OVERVIEW SECTION (UPSC & BPSC Detailed Guide) ================= */
+        .overview-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .overview-box h2 {
+            font-size: 1.3rem;
+            color: #0f172a;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .exam-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .summary-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.15rem;
+        }
+
+        .summary-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #0369a1;
+        }
+
+        .summary-card p {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 0.85rem;
+        }
+
+        .summary-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .summary-links a, .summary-links button {
+            text-align: left;
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #0284c7;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .summary-links a:hover, .summary-links button:hover {
+            background: #e0f2fe;
+        }
+
+        /* ================= MODAL ================= */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 1.75rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 0.9rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.55rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.92rem;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 2rem 5%;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--subtle-border);
+            margin-top: 3rem;
+        }
+
+        .help-desk {
+            background: #f1f5f9;
+            padding: 1.15rem;
+            border-radius: 10px;
+            max-width: 550px;
+            margin: 0 auto 1.25rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .help-desk h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .help-desk a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .tagline {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Admin Top Strip (Visible only with ?aman=2110) -->
+    <div class="admin-bar admin-only">
+        <span>🔐 <strong>Admin Mode Active</strong></span>
+        <div class="admin-btn-group">
+            <button class="btn-sm btn-add" onclick="openModal()">+ Add PDF</button>
+            <button class="btn-sm btn-copy" onclick="copyCodeForPublic()">📋 Copy Code</button>
+            <button class="btn-sm btn-reset" onclick="resetDefaultNotes()">↻ Reset</button>
+        </div>
+    </div>
+
+    <!-- Header (Screenshot 2 Style) -->
+    <header>
+        <div class="brand-logo" onclick="showView('home')">
+            <div class="brand-title"><span class="part1">EXAM</span> <span class="part2">THINGS</span></div>
+            <div class="brand-sub">An Aspirants Repository</div>
+        </div>
+
+        <div class="header-right">
+            <button class="menu-toggle-btn" onclick="openDrawer()">
+                <span class="hamburger-icon">☰</span> MENU
+            </button>
+        </div>
+    </header>
+
+    <!-- Slide-out Menu Drawer (Screenshot 1 Style) -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+    <aside class="side-drawer" id="sideDrawer">
+        <ul class="drawer-list">
+            <li class="drawer-item">
+                <button class="drawer-link" onclick="showView('home'); resetFilter(); closeDrawer();">Home</button>
+            </li>
+
+            <li class="drawer-item">
+                <button class="drawer-link" onclick="toggleSubmenu(this)">
+                    UPSC IAS <span class="drawer-chevron">⌄</span>
+                </button>
+                <div class="drawer-submenu">
+                    <a class="drawer-sublink" onclick="showView('upsc'); closeDrawer();">📘 UPSC Syllabus & Exam Pattern</a>
+                    <a class="drawer-sublink" href="https://upsc.gov.in/" target="_blank" rel="noopener">🌐 UPSC Official Website ↗</a>
+                    <a class="drawer-sublink" onclick="filterByCategory('UPSC'); closeDrawer();">📄 UPSC Study Notes</a>
+                </div>
+            </li>
+
+            <li class="drawer-item">
+                <button class="drawer-link" onclick="toggleSubmenu(this)">
+                    BPSC <span class="drawer-chevron">⌄</span>
+                </button>
+                <div class="drawer-submenu">
+                    <a class="drawer-sublink" onclick="showView('bpsc'); closeDrawer();">📗 BPSC Syllabus & Exam Pattern</a>
+                    <a class="drawer-sublink" href="https://www.bpsc.bih.nic.in/" target="_blank" rel="noopener">🌐 BPSC Official Website ↗</a>
+                    <a class="drawer-sublink" onclick="filterByCategory('BPSC'); closeDrawer();">📄 BPSC Study Notes</a>
+                </div>
+            </li>
+
+            <li class="drawer-item">
+                <button class="drawer-link" onclick="toggleSubmenu(this)">
+                    Prelims <span class="drawer-chevron">⌄</span>
+                </button>
+                <div class="drawer-submenu">
+                    <a class="drawer-sublink" onclick="filterBySearch('Polity'); closeDrawer();">Indian Polity Notes</a>
+                    <a class="drawer-sublink" onclick="filterBySearch('History'); closeDrawer();">History Notes</a>
+                    <a class="drawer-sublink" onclick="filterBySearch('Economy'); closeDrawer();">Indian Economy Notes</a>
+                </div>
+            </li>
+
+            <li class="drawer-item">
+                <button class="drawer-link" onclick="toggleSubmenu(this)">
+                    Mains <span class="drawer-chevron">⌄</span>
+                </button>
+                <div class="drawer-submenu">
+                    <a class="drawer-sublink" onclick="showView('upsc'); closeDrawer();">UPSC Mains GS 1-4 Syllabus</a>
+                    <a class="drawer-sublink" onclick="showView('bpsc'); closeDrawer();">BPSC Mains GS 1, 2 & Essay</a>
+                </div>
+            </li>
+
+            <li class="drawer-item">
+                <button class="drawer-link" onclick="toggleSubmenu(this)">
+                    Optional <span class="drawer-chevron">⌄</span>
+                </button>
+                <div class="drawer-submenu">
+                    <a class="drawer-sublink" onclick="showView('upsc'); closeDrawer();">UPSC Optional Subjects List</a>
+                    <a class="drawer-sublink" onclick="showView('bpsc'); closeDrawer();">BPSC Qualifying Optional Info</a>
+                </div>
+            </li>
+
+            <li class="drawer-item">
+                <button class="drawer-link" onclick="toggleSubmenu(this)">
+                    Test Series <span class="drawer-chevron">⌄</span>
+                </button>
+                <div class="drawer-submenu">
+                    <a class="drawer-sublink" onclick="filterByCategory('PYQs'); closeDrawer();">Previous Year Papers (PYQs)</a>
+                </div>
+            </li>
+
+            <li class="drawer-item">
+                <button class="drawer-link" onclick="toggleSubmenu(this)">
+                    Current Affairs <span class="drawer-chevron">⌄</span>
+                </button>
+                <div class="drawer-submenu">
+                    <a class="drawer-sublink" onclick="filterByCategory('Current Affairs'); closeDrawer();">Monthly & Bihar Current Affairs</a>
+                </div>
+            </li>
+
+            <li class="drawer-item">
+                <button class="drawer-link" onclick="toggleSubmenu(this)">
+                    Coaching Materials <span class="drawer-chevron">⌄</span>
+                </button>
+                <div class="drawer-submenu">
+                    <a class="drawer-sublink" onclick="resetFilter(); showView('home'); closeDrawer();">All Handwritten & Class Notes</a>
+                </div>
+            </li>
+
+            <li class="drawer-item">
+                <button class="drawer-link" onclick="toggleSubmenu(this)">
+                    E-Books <span class="drawer-chevron">⌄</span>
+                </button>
+                <div class="drawer-submenu">
+                    <a class="drawer-sublink" onclick="resetFilter(); showView('home'); closeDrawer();">Standard Reference PDFs</a>
+                </div>
+            </li>
+
+            <li class="drawer-item">
+                <button class="drawer-link" onclick="focusSearch(); closeDrawer();">
+                    🔍 Search PDF
+                </button>
+            </li>
+        </ul>
+    </aside>
+    <button class="drawer-close-btn" id="drawerCloseBtn" onclick="closeDrawer()">✕ <span>MENU</span></button>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- ================= VIEW 1: HOME (Cards + Exam Links + Detailed UPSC/BPSC Info) ================= -->
+        <div id="homeView">
+
+            <!-- Quick Links to Dedicated UPSC & BPSC Syllabus/Pattern Pages -->
+            <div class="exam-portals-bar">
+                <a class="portal-btn portal-upsc" onclick="showView('upsc')">
+                    <span>📘 UPSC Syllabus & Exam Pattern</span>
+                    <span>→</span>
+                </a>
+                <a class="portal-btn portal-bpsc" onclick="showView('bpsc')">
+                    <span>📗 BPSC Syllabus & Exam Pattern</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <!-- Search Input -->
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-box" placeholder="Search PDF notes (Polity, History, Economy, Current Affairs, UPSC, BPSC)..." oninput="renderNotes()">
+            </div>
+
+            <!-- Active Filter Banner -->
+            <div class="filter-status" id="filterStatus">
+                <span id="filterStatusText">Showing: All Notes</span>
+                <button onclick="resetFilter()">Show All</button>
+            </div>
+
+            <!-- Notes Cards Grid (Screenshot 2 Style) -->
+            <div class="notes-list" id="notesGrid">
+                <!-- Cards injected via JS -->
+            </div>
+
+            <!-- Detailed Information About UPSC & BPSC on Home Page -->
+            <section class="overview-box">
+                <h2>🏛️ UPSC & BPSC Civil Services — Complete Guidance</h2>
+                <p style="font-size: 0.93rem; color: #475569;">
+                    <strong>ExamThings</strong> par aapko UPSC (Union Public Service Commission) aur BPSC (Bihar Public Service Commission) ki taiyari ke liye handwritten PDF notes, syllabus analysis, exam pattern aur official website links ek hi jagah milte hain.
+                </p>
+
+                <div class="exam-summary-grid">
+                    <!-- UPSC Summary Card -->
+                    <div class="summary-card">
+                        <h3>📘 UPSC Civil Services (IAS / IPS / IFS)</h3>
+                        <p>
+                            Sangh Lok Seva Aayog (UPSC) har saal desh ki sarvochch prashasnik sevaon (IAS, IPS, IFS, IRS) ke liye Civil Services Examination (CSE) aayojit karta hai. Yeh pariksha teen charano (Prelims, Mains aur Personality Test) mein hoti hai.
+                        </p>
+                        <div class="summary-links">
+                            <button onclick="showView('upsc')">📄 UPSC Complete Syllabus & Exam Pattern Dekhein →</button>
+                            <a href="https://upsc.gov.in/" target="_blank" rel="noopener">🌐 UPSC Official Website (upsc.gov.in) ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- BPSC Summary Card -->
+                    <div class="summary-card">
+                        <h3>📗 BPSC Combined Competitive Exam (SDM / DSP)</h3>
+                        <p>
+                            Bihar Lok Seva Aayog (BPSC) Bihar rajya ke prashasnik padon (SDM, DSP, BDO, CO, Revenue Officer) par bharti ke liye Integrated CCE aayojit karta hai. Isme Bihar Special, Current Affairs aur Essay ka vishesh mahatva hai.
+                        </p>
+                        <div class="summary-links">
+                            <button onclick="showView('bpsc')">📄 BPSC Complete Syllabus & Exam Pattern Dekhein →</button>
+                            <a href="https://www.bpsc.bih.nic.in/" target="_blank" rel="noopener">🌐 BPSC Official Website (bpsc.bih.nic.in) ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= VIEW 2: DEDICATED UPSC SYLLABUS & EXAM PATTERN PAGE ================= -->
+        <div id="upscView" class="exam-page">
+            <button class="back-home-btn" onclick="showView('home')">← Back to Study Notes</button>
+
+            <div class="exam-banner upsc-bg">
+                <h2>UPSC Civil Services Examination (CSE)</h2>
+                <p>Complete Exam Pattern, Prelims & Mains Syllabus, Eligibility aur Official Portal</p>
+                <a href="https://upsc.gov.in/" target="_blank" rel="noopener" class="official-site-box">
+                    🌐 Visit UPSC Official Website (upsc.gov.in) ↗
+                </a>
+            </div>
+
+            <div class="info-section">
+                <h3>1. UPSC CSE Pariksha ka Parichay (Overview)</h3>
+                <p>
+                    Union Public Service Commission (UPSC) dwara aayojit Civil Services Examination Bharat ki sabse pratishthit pariksha hai. Iske madhyam se <strong>IAS (Indian Administrative Service), IPS (Indian Police Service), IFS (Indian Foreign Service)</strong> sahit 24 Central Services mein chayan hota hai.
+                </p>
+                <ul>
+                    <li><strong>Shaikshanik Yogyata (Qualification):</strong> Kisi bhi manyata prapt vishwavidyalaya se Graduation (Snatak) degree.</li>
+                    <li><strong>Aayu Seema (Age Limit):</strong> General ke liye 21 se 32 varsh (OBC ko 3 varsh aur SC/ST ko 5 varsh ki chhoot).</li>
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h3>2. UPSC Exam Pattern (Teen Charan)</h3>
+                <table class="pattern-table">
+                    <thead>
+                        <tr>
+                            <th>Charan (Stage)</th>
+                            <th>Papers & Vishay</th>
+                            <th>Kul Ank (Marks)</th>
+                            <th>Vishesh Niyam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stage 1: Prelims</strong><br>(Objective MCQ)</td>
+                            <td>Paper-I: General Studies (200)<br>Paper-II: CSAT (200)</td>
+                            <td>400 Marks<br>(Merit sirf GS-I se)</td>
+                            <td>CSAT qualifying (33% zaroori). 1/3rd Negative Marking.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stage 2: Mains</strong><br>(Written Descriptive)</td>
+                            <td>Qualifying: Hindi/Indian Lang (300) + English (300)<br>Merit Papers: Essay (250) + GS 1, 2, 3, 4 (1000) + Optional 1 & 2 (500)</td>
+                            <td>1750 Marks<br>(Merit ke liye)</td>
+                            <td>9 Papers hote hain; 2 qualifying aur 7 merit ke liye.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stage 3: Interview</strong><br>(Personality Test)</td>
+                            <td>UPSC Board Dholpur House, New Delhi</td>
+                            <td>275 Marks</td>
+                            <td>Final Merit = 1750 (Mains) + 275 (Interview) = <strong>2025 Marks</strong>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-section">
+                <h3>3. UPSC Prelims & Mains Syllabus (Sankshipt)</h3>
+                <ul>
+                    <li><strong>Prelims GS Paper-I:</strong> Rashtriya aur Antarrashtriya Current Affairs, Bharat ka Itihas (Ancient, Medieval, Modern), Bharat evam Vishwa ka Bhugol, Indian Polity & Governance, Arthik evam Samajik Vikas, Paryavaran (Environment & Ecology) aur General Science.</li>
+                    <li><strong>Mains GS Paper-I:</strong> Indian Heritage & Culture, Modern Indian & World History, Geography aur Indian Society.</li>
+                    <li><strong>Mains GS Paper-II:</strong> Indian Constitution, Polity, Governance, Social Justice aur International Relations (IR).</li>
+                    <li><strong>Mains GS Paper-III:</strong> Indian Economy, Agriculture, Science & Technology, Environment, Disaster Management aur Internal Security.</li>
+                    <li><strong>Mains GS Paper-IV:</strong> Ethics, Integrity and Aptitude (Neetishastra aur Case Studies).</li>
+                    <li><strong>Optional Subject:</strong> Ummeedwar dwara chuna gaya koi ek vishay (jaise History, Geography, PSIR, Sociology, Hindi Literature aadi) — 2 Papers (250 + 250 = 500 Marks).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ================= VIEW 3: DEDICATED BPSC SYLLABUS & EXAM PATTERN PAGE ================= -->
+        <div id="bpscView" class="exam-page">
+            <button class="back-home-btn" onclick="showView('home')">← Back to Study Notes</button>
+
+            <div class="exam-banner bpsc-bg">
+                <h2>BPSC Combined Competitive Examination (CCE)</h2>
+                <p>Complete Exam Pattern, Prelims & Mains Syllabus, Bihar Special & Official Portal</p>
+                <a href="https://www.bpsc.bih.nic.in/" target="_blank" rel="noopener" class="official-site-box">
+                    🌐 Visit BPSC Official Website (bpsc.bih.nic.in) ↗
+                </a>
+            </div>
+
+            <div class="info-section">
+                <h3>1. BPSC Pariksha ka Parichay (Overview)</h3>
+                <p>
+                    Bihar Public Service Commission (BPSC) Patna dwara aayojit Integrated Combined Competitive Examination ke zariye Bihar sarkar ke vibhinn vibhagon mein <strong>Sub-Divisional Magistrate (SDM), Deputy Superintendent of Police (DSP), Block Development Officer (BDO), Revenue Officer</strong> aadi padon par bharti ki jati hai.
+                </p>
+                <ul>
+                    <li><strong>Shaikshanik Yogyata:</strong> Kisi bhi manyata prapt university se Graduation degree.</li>
+                    <li><strong>Aayu Seema:</strong> General Male ke liye 20/21/22 (post ke anusaar) se 37 varsh; General Female & OBC ke liye 40 varsh; SC/ST ke liye 42 varsh.</li>
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h3>2. BPSC Exam Pattern (Navintam Pattern)</h3>
+                <table class="pattern-table">
+                    <thead>
+                        <tr>
+                            <th>Charan (Stage)</th>
+                            <th>Papers & Vishay</th>
+                            <th>Kul Ank (Marks)</th>
+                            <th>Vishesh Niyam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Stage 1: Prelims</strong><br>(Objective MCQ)</td>
+                            <td>General Studies (150 Questions, 2 Hours)</td>
+                            <td>150 Marks</td>
+                            <td>1/3rd Negative Marking. Yeh keval screening test hai.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stage 2: Mains</strong><br>(Written + Qualifying)</td>
+                            <td>1. Samanya Hindi (100 Marks - Qualifying 30%)<br>2. General Studies Paper-I (300 Marks)<br>3. General Studies Paper-II (300 Marks)<br>4. Essay / Nibandh (300 Marks)<br>5. Optional Subject (100 MCQ - Qualifying)</td>
+                            <td>900 Marks<br>(GS-I + GS-II + Essay)</td>
+                            <td>Samanya Hindi aur Optional keval qualifying hain; inke ank merit mein nahi judte.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Stage 3: Interview</strong><br>(Personality Test)</td>
+                            <td>BPSC Ayog Bhawan, Bailey Road, Patna</td>
+                            <td>120 Marks</td>
+                            <td>Final Merit = 900 (Mains) + 120 (Interview) = <strong>1020 Marks</strong>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-section">
+                <h3>3. BPSC Prelims & Mains Syllabus (Vistrit Jankari)</h3>
+                <ul>
+                    <li><strong>Prelims General Studies:</strong> Samanya Vigyan (General Science), Rashtriya evam Antarrashtriya Current Affairs, Bharat ka Itihas aur <strong>Bihar ke Itihas ki mukhya visheshtayein</strong>, Samanya Bhugol aur Bihar ki Nadiyan/Bhugol, Bharat ki Rajvyavastha (Polity), Arthvyavastha (Bihar ke sandarbh mein), Rashtriya Andolan mein Bihar ka yogdan, aur Mental Ability (10 questions).</li>
+                    <li><strong>Mains GS Paper-I (300 Marks):</strong>
+                        <br><em>Khand-1:</em> Bharat ka Adhunik Itihas aur Bharatiya Sanskriti (visheshkar Bihar ke sandarbh mein — 1857 Kranti, Birsa Munda, Santhal, Champaran Satyagraha, Maurya & Pala Kala, Patna Kalam).
+                        <br><em>Khand-2:</em> Rashtriya tatha Antarrashtriya Mahatva ka Vartaman Ghatnakram (Current Affairs & IR).
+                        <br><em>Khand-3:</em> Sankhyiki Vishleshan (Statistical Analysis, Graphs & Diagrams).
+                    </li>
+                    <li><strong>Mains GS Paper-II (300 Marks):</strong>
+                        <br><em>Khand-1:</em> Bharatiya Rajvyavastha (Indian Polity & Bihar Polity).
+                        <br><em>Khand-2:</em> Bharatiya Arthvyavastha aur Bharat evam Bihar ka Bhugol.
+                        <br><em>Khand-3:</em> Bharat aur Bihar ke vikas mein Vigyan aur Prodyogiki (Science & Tech) ki bhumika.
+                    </li>
+                    <li><strong>Essay / Nibandh (300 Marks):</strong> Teen khandon mein nibandh likhna hota hai (100 + 100 + 100 Marks), jisme teesra khand <strong>Bihar ki lok sanskriti, kahawaton aur samasyaon</strong> par aadharit hota hai.</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Add Note Modal (Admin Only) -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add PDF from Your Folder</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="noteForm" onsubmit="addNewNote(event)">
+                <div class="form-group">
+                    <label>Title (PDF Card Heading)</label>
+                    <input type="text" id="noteTitle" placeholder="e.g. Indian Polity Handwritten Notes PDF" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="noteCategory">
+                        <option value="UPSC">UPSC</option>
+                        <option value="BPSC">BPSC</option>
+                        <option value="Current Affairs">Current Affairs</option>
+                        <option value="Bihar Special">Bihar Special</option>
+                        <option value="PYQs">PYQs</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Upload Date (e.g. 2nd December 2026)</label>
+                    <input type="text" id="noteDate" placeholder="e.g. 2nd December 2026" required>
+                </div>
+                <div class="form-group">
+                    <label>Select Folder</label>
+                    <select id="noteFolder" onchange="updateLinkPreview()">
+                        <option value="polity-notes.pdf">📁 polity-notes.pdf</option>
+                        <option value="history-notes.pdf">📁 history-notes.pdf</option>
+                        <option value="economy-notes.pdf">📁 economy-notes.pdf</option>
+                        <option value="current affairs-notes.pdf">📁 current affairs-notes.pdf</option>
+                        <option value="">Root Folder (Examthings direct)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>PDF File Name</label>
+                    <input type="text" id="noteFileName" placeholder="e.g. polity.pdf" oninput="updateLinkPreview()" required>
+                    <small id="pathPreview" style="color:#64748b;">Final Path: polity-notes.pdf/</small>
+                </div>
+                <div class="form-group">
+                    <label>Short Description</label>
+                    <textarea id="noteDesc" rows="2" placeholder="e.g. UPSC & BPSC Prelims aur Mains ke liye complete notes" required></textarea>
+                </div>
+                <button type="submit" class="btn-sm btn-add" style="width:100%; padding:0.7rem; font-size:0.95rem;">Save Material</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="help-desk">
+            <h4>📩 Help Desk & Support</h4>
+            <p>For any PDF, notes request, or query, please email us at:<br>
+            <a href="mailto:amansinghh20266@gmail.com">amansinghh20266@gmail.com</a></p>
+        </div>
+        <p class="tagline">🌟 Best of Luck for Your Exam Preparation! 🌟</p>
+        <p>&copy; 2026 ExamThings - An Aspirants Repository. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // PUBLIC NOTES LIST (Sabhi students ko yahi dikhega)
+        // ==========================================
+        const defaultNotes = [
+            {
+                id: 1,
+                title: "Indian Polity Handwritten Notes PDF",
+                category: "UPSC",
+                author: "ExamThings",
+                date: "2nd December 2026",
+                desc: "UPSC aur BPSC Prelims and Mains ke liye complete Indian Polity notes.",
+                link: "polity-notes.pdf/polity.pdf"
+            },
+            {
+                id: 2,
+                title: "Indian History Handwritten Notes PDF",
+                category: "BPSC",
+                author: "ExamThings",
+                date: "2nd December 2026",
+                desc: "Ancient, Medieval aur Modern History ke important exam-oriented notes.",
+                link: "history-notes.pdf/history.pdf"
+            },
+            {
+                id: 3,
+                title: "Indian Economy Handwritten Notes PDF",
+                category: "UPSC",
+                author: "ExamThings",
+                date: "2nd December 2026",
+                desc: "Indian Economy, Budget aur Economic Survey ke short notes.",
+                link: "economy-notes.pdf/economy.pdf"
+            },
+            {
+                id: 4,
+                title: "Current Affairs & Bihar Special Notes PDF",
+                category: "Current Affairs",
+                author: "ExamThings",
+                date: "2nd December 2026",
+                desc: "National, International aur Bihar ke mahatvapurna current affairs.",
+                link: "current affairs-notes.pdf/current-affairs.pdf"
+            }
+        ];
+
+        // Secret URL (?aman=2110) aur Password Verification
+        const ADMIN_PASSWORD = "2110";
+        const urlParams = new URLSearchParams(window.location.search);
+        let isAdmin = false;
+
+        if (urlParams.get('aman') === '2110') {
+            const enteredPass = prompt("🔐 Admin Panel Access\nKripya apna Admin Password darj karein:");
+            if (enteredPass === ADMIN_PASSWORD) {
+                isAdmin = true;
+                document.body.classList.add('is-admin');
+            } else if (enteredPass !== null) {
+                alert("❌ Galat Password! Public view load kiya ja raha hai.");
+            }
+        }
+
+        let notes = isAdmin
+            ? (JSON.parse(localStorage.getItem('examThingsAdminDraft')) || defaultNotes)
+            : defaultNotes;
+
+        let activeCategory = 'All';
+
+        // ================= DRAWER MENU FUNCTIONS =================
+        function openDrawer() {
+            document.getElementById('sideDrawer').classList.add('open');
+            document.getElementById('drawerOverlay').classList.add('open');
+        }
+
+        function closeDrawer() {
+            document.getElementById('sideDrawer').classList.remove('open');
+            document.getElementById('drawerOverlay').classList.remove('open');
+        }
+
+        function toggleSubmenu(btn) {
+            const parent = btn.parentElement;
+            parent
